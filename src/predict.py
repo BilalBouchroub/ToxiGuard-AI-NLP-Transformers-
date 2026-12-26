@@ -44,6 +44,7 @@ def predict_batch(texts, kind):
         x = tokenizer([clean_text(t) for t in texts[i:i + 32]], return_tensors="pt",
                       padding=True, truncation=True, max_length=128)
         with torch.no_grad():
+            x.pop("token_type_ids", None)
             parts.append(torch.sigmoid(model(**x).logits).numpy())
     return np.vstack(parts)
 
